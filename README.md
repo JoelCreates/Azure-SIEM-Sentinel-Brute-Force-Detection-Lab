@@ -50,7 +50,7 @@ Windows Server 2019 (Gen 2), size **B1s**, new VNet/Subnet, RDP open.
 
 Region **UK South**, Pay-as-you-go.
 
-![Create LAW](<img width="977" height="954" alt="5 Log Analytics Workspace Creation" src="https://github.com/user-attachments/assets/d8128cbd-d2bd-4f73-a2ce-005a00f0f120" />)
+![Create LAW](https://github.com/user-attachments/assets/d8128cbd-d2bd-4f73-a2ce-005a00f0f120)
 
 ### 3. Enable Microsoft Sentinel
 
@@ -67,37 +67,37 @@ Add the data connector and create a Data Collection Rule (DCR) pointing at the V
 
 VM → **Extensions + applications** should list **AzureMonitorWindowsAgent**.
 
-![AMA extension](<img width="1362" height="856" alt="19 AzureMonitorWindowsAgent attached to Honeypot-RDP" src="https://github.com/user-attachments/assets/3ab9b705-778e-44b2-9ce0-0420dd36e4e4" />)
+![AMA extension](<img width="1362" height="856" alt="19 AzureMonitorWindowsAgent attached to Honeypot-RDP" src="https://github.com/user-attachments/assets/3ab9b705-778e-44b2-9ce0-0420dd36e4e4)
 
 ### 6. Confirm Data Flow
 
 Query `Heartbeat` and ensure the `SecurityEvent` table exists in Logs.
-![Heartbeat](<img width="1883" height="652" alt="21 LAW → Logs Heartbeat table shows AMA telemetry from honeypot-rdp" src="https://github.com/user-attachments/assets/1483623f-4565-40d6-8b9b-99d075964e60" />)
-![SecurityEvents](<img width="1076" height="531" alt="22 LAW → Logs ‘SecurityEvent’ table info card (ready to query)" src="https://github.com/user-attachments/assets/13ce91f3-2400-4477-9e72-81c62fe47459" />)
+![Heartbeat](<img width="1883" height="652" alt="21 LAW → Logs Heartbeat table shows AMA telemetry from honeypot-rdp" src="https://github.com/user-attachments/assets/1483623f-4565-40d6-8b9b-99d075964e60)
+![SecurityEvents](<img width="1076" height="531" alt="22 LAW → Logs ‘SecurityEvent’ table info card (ready to query)" src="https://github.com/user-attachments/assets/13ce91f3-2400-4477-9e72-81c62fe47459)
 
 ### 7. Enable Windows Logon Auditing
 
 ```powershell
 auditpol /set /subcategory:"Logon" /failure:enable /success:enable
 ```
-![VM Auditpol Enabled](<img width="1818" height="996" alt="25 (On VM) Using auditpol to enable alerts for logons and failures" src="https://github.com/user-attachments/assets/6569e690-29d4-4a80-9956-e3f9c2d55fc5" />)
+![VM Auditpol Enabled](https://github.com/user-attachments/assets/6569e690-29d4-4a80-9956-e3f9c2d55fc5)
 
 ### 8. Wait for Traffic & Validate with KQL
 
 Failed logons appear within minutes. Use the queries in [KQL Used](#kql-used) to explore.
 
-![Failed Attempts](<img width="1902" height="935" alt="28 Per-hour failed attempts" src="https://github.com/user-attachments/assets/707bc5bf-2663-4048-80e8-c24c8fabda5b" />)
+![Failed Attempts](https://github.com/user-attachments/assets/707bc5bf-2663-4048-80e8-c24c8fabda5b)
 
 ### 9. Create the FailedRdpWithGeo() Function
 
 Save the function under Hunting category.
 
-![FailedRDPWithGeo Function Creation](<img width="1707" height="870" alt="34 FailedRDPWithGeo Function Creation" src="https://github.com/user-attachments/assets/5574e12e-4122-4b67-bfa6-67c9bc26cd68" />)
+![FailedRDPWithGeo Function Creation](https://github.com/user-attachments/assets/5574e12e-4122-4b67-bfa6-67c9bc26cd68)
 
 ### 10. Build the Workbook (World Map)
 
 Create a Workbook, add a Logs (Analytics) visual, and use the function output.
-![Workbook World Map](<img width="1718" height="852" alt="35 FailedRDPWithGeo Worldmap attack locations" src="https://github.com/user-attachments/assets/95eff1e0-164a-443f-b7df-639c1f309b8c" />)
+![Workbook World Map](https://github.com/user-attachments/assets/95eff1e0-164a-443f-b7df-639c1f309b8c)
 
 
 ## KQL Used
@@ -184,7 +184,7 @@ Visualization settings (as per screenshot):
 - Location info using: Country or region
 - Country/Region field: Country
 - Size by: Attempts (aggregation: Sum of values)
-![Attack Visualisation](<img width="1718" height="852" alt="35 FailedRDPWithGeo Worldmap attack locations" src="https://github.com/user-attachments/assets/e1772384-17e3-4f06-a615-f3bd6160888e" />)
+![Attack Visualisation](https://github.com/user-attachments/assets/e1772384-17e3-4f06-a615-f3bd6160888e)
 
 
 ## Analytics Rule
@@ -207,7 +207,7 @@ SecurityEvent
 - Severity: High
 - Threshold: trigger if query returns >5 rows
 - Event grouping: group all events into a single alert
-![Detection Deployed | Azure Analytics](<img width="1667" height="794" alt="27 BruteForce-RDP-Detection Analytics Schedule creation" src="https://github.com/user-attachments/assets/04919750-dd15-416b-8aa4-64367ec441b0" />)
+![Detection Deployed | Azure Analytics](https://github.com/user-attachments/assets/04919750-dd15-416b-8aa4-64367ec441b0)
 
 ## Findings
 - Exposing RDP publicly led to immediate abuse; the first night produced ~62.7k failed and **over** 79 successful logons.
