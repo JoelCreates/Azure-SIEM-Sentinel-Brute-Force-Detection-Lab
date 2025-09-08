@@ -1,6 +1,8 @@
 # Building a Public RDP Honeypot in Azure and Visualising Attacks in Microsoft Sentinel
 
-In September 2025 I deployed a deliberately exposed Windows Server 2019 VM in Azure, ingested its Windows Security logs into a Log Analytics Workspace via the Azure Monitor Agent (AMA), onboarded Microsoft Sentinel, and converted raw failed logons into investigations, detections, and a world map view. The VM began receiving automated RDP brute-force within minutes. Over the first 48 hours I recorded ~62.7k failed and 79 successful logons, enriched attacker IPs with geolocation, and visualised attack volume by country.
+In September 2025 I deployed a deliberately exposed Windows Server 2019 VM in Azure, ingested its Windows Security logs into a Log Analytics Workspace via the Azure Monitor Agent (AMA), onboarded Microsoft Sentinel, and converted raw failed logons into investigations, detections, and a world map view. The VM began receiving automated RDP brute-force within minutes. 
+
+Over the first 48 hours I recorded ~62.7k failed and 79 successful logons, enriched attacker IPs with geolocation, and visualised attack volume by country.
 
 ---
 
@@ -59,7 +61,7 @@ The next step, was the creation of the Log Analytics Workspace within the sentin
 ### 3. Enable Microsoft Sentinel
 
 Following the prior step, the next was the addition of Sentinel to the newly created Log Analytics Workspace, being "Sentinel-Lab-Workspace"
-![Adding Sentinel to Sentinel-Lab-Workspace](https://github.com/user-attachments/assets/75f39d46-0a4a-4cf2-a9cb-ef287444f2c7>)
+![Adding Sentinel to Sentinel-Lab-Workspace](https://github.com/user-attachments/assets/75f39d46-0a4a-4cf2-a9cb-ef287444f2c7)
 
 ### 4. Install *Windows Security Events via AMA*
 
@@ -238,10 +240,50 @@ SecurityEvent
 - This lab used a small B1s VM; even then, let it run only while you need fresh data.
   
 ## What I Learned
-- Windows Security events via AMA + DCR is the modern, supported path (beats legacy MMA).
-- Attack traffic against exposed RDP appears within minutes and ramps to thousands of attempts/day.
-- IP extraction in SecurityEvent varies by agent/event format; using coalesce across IpAddress, parsed EventData, and RenderedDescription makes the logic resilient.
-- KQL functions + Workbooks make it quick to present executive-friendly visuals from raw telemetry.
+### Attack reality (not theory).
+Exposing RDP publicly wasn’t hypothetical: within hours the host was being hammered. Over my first capture window I saw tens of thousands of 4625s and under a hundred 4624s. Usernames were clearly from automated dictionaries (ADMINISTRATOR, ADMIN, USER, ADMINISTRADOR, USUARIO), matching how tools like Hydra/Ncrack iterate wordlists. This confirmed why perimeter RDP should be eliminated or heavily brokered.
+
+### Event hygiene matters more than people think.
+Windows logon auditing wasn’t consistently enabled by default. Running `auditpol /set /subcategory:"Logon" /failure:enable /success:enable` made the difference between partial telemetry and a complete picture of 4624/4625.
+
+### Schema variance is the rule, not the exception.
+The attacker IP wasn’t reliably in one field. I had to normalise across:
+- IpAddress
+- Parsed EventData JSON
+- Strings inside RenderedDescription (“Source Network Address”)
+- Using column_ifexists(), todynamic(), extract(), and coalesce() was essential to make the query resilient.
+What does this mean exactly? In plain english, sometimes Windows writes the attacker’s IP in different places depending on the event/agent version. It’s like your keys not always being in the same drawer.
+- Usually it’s in a column called IpAddress.
+- Sometimes it’s hidden inside a JSON blob called EventData.
+- Other times it only appears as text inside the long description (e.g. “Source Network Address: 203.0.113.7”).
+So I made the query (as shown in KQL) look in all three places and take the first real IP it finds. That way the charts and the map don’t miss anything just because the field moved.
+
+### Private/noisy IPs need filtering.
+A surprising number of rows had "-", loopback, or RFC1918 values. Filtering with `SourceIP !in ("-","127.0.0.1","::1") and ipv4_is_private(SourceIP) == false` kept the dataset clean for enrichment and mapping.
+
+### KQL craft that actually helped.
+
+- Time binning (bin(TimeGenerated, 1h)) gave clear attack cadence without drowning the chart.
+- Targeted summarize + projections cut ingestion/compute cost and made Workbooks snappy.
+- A parameterised function FailedRdpWithGeo() made my workbook reusable and fast to tweak.
+
+### Geo enrichment: use what’s available, have a fallback.
+geo_info_from_ip_address() worked in my workspace and was “good enough” for country-level visuals; I accepted that IP-to-country is approximate. If it hadn’t been available, the fallback would have been a cheap watchlist-based CSV join.
+
+### Detection tuning beats “spray and pray”.
+My first brute-force rule used >5 failures per SourceIP/Account in 1 hour. That caught real spikes without alert storms. Grouping into a single incident per window cut noise. The next iteration I’d add success-after-failures logic to promote risk.
+
+### Visuals for different audiences.
+I realised that SOC peers would care about top IPs / usernames and first/last seen, and managers would care about a world map and a simple failed vs successful trend. Having both made the repo usable for technical and non-technical readers.
+
+### Agent and pipeline checks save hours.
+I verified AzureMonitorWindowsAgent on the VM, Heartbeat in LAW, and SecurityEvent presence before touching KQL. That sequence avoided chasing “empty query” ghosts.
+
+### Security ethics and scope.
+This was a contained lab to observe unsolicited internet traffic. In reality, I would remove public RDP, use Azure Bastion/Just-in-Time, restrict source IPs, and front services with Zero Trust controls.
+
+### If I extended it next.
+I’d add success-after-failures correlation, feed indicators into a block list, and test JIT + Bastion side-by-side to quantify the drop in 4625s.
 
 
 ## Notes for Reviewers
