@@ -67,13 +67,13 @@ Add the data connector and create a Data Collection Rule (DCR) pointing at the V
 
 VM → **Extensions + applications** should list **AzureMonitorWindowsAgent**.
 
-![AMA extension](<img width="1362" height="856" alt="19 AzureMonitorWindowsAgent attached to Honeypot-RDP" src="https://github.com/user-attachments/assets/3ab9b705-778e-44b2-9ce0-0420dd36e4e4)
+![AMA extension](https://github.com/user-attachments/assets/3ab9b705-778e-44b2-9ce0-0420dd36e4e4)
 
 ### 6. Confirm Data Flow
 
 Query `Heartbeat` and ensure the `SecurityEvent` table exists in Logs.
-![Heartbeat](<img width="1883" height="652" alt="21 LAW → Logs Heartbeat table shows AMA telemetry from honeypot-rdp" src="https://github.com/user-attachments/assets/1483623f-4565-40d6-8b9b-99d075964e60)
-![SecurityEvents](<img width="1076" height="531" alt="22 LAW → Logs ‘SecurityEvent’ table info card (ready to query)" src="https://github.com/user-attachments/assets/13ce91f3-2400-4477-9e72-81c62fe47459)
+![Heartbeat](https://github.com/user-attachments/assets/1483623f-4565-40d6-8b9b-99d075964e60)
+![SecurityEvents](https://github.com/user-attachments/assets/13ce91f3-2400-4477-9e72-81c62fe47459)
 
 ### 7. Enable Windows Logon Auditing
 
