@@ -24,8 +24,7 @@ In September 2025 I deployed a deliberately exposed Windows Server 2019 VM in Az
 - Detection & Visualisation: KQL queries, a function that enriches IPs with geo data, and a Workbook map.
 
 
-![VM overview](<img width="1011" height="728" alt="image" src="https://github.com/user-attachments/assets/ce4348f7-cdcb-40df-a456-db23e160d8cc" />
-)
+![VM overview](<img width="1011" height="728" alt="image" src="https://github.com/user-attachments/assets/ce4348f7-cdcb-40df-a456-db23e160d8cc"/>)
 
 ---
 
@@ -47,15 +46,14 @@ In September 2025 I deployed a deliberately exposed Windows Server 2019 VM in Az
 
 Windows Server 2019 (Gen 2), size **B1s**, new VNet/Subnet, RDP open.
 
-![Create VM](<img width="917" height="657" alt="1 Virtual Machine Creation" src="https://github.com/user-attachments/assets/a6b9fa41-798e-4e12-9bfa-8c7fd74ab141" />)
-![VM Creation Part 2](<img width="912" height="901" alt="4 Honeypot-RDP Live" src="https://github.com/user-attachments/assets/c0aa45ec-6a38-4341-be3f-720e7424e994" />)
+![Create VM](<img width="917" height="657" alt="1 Virtual Machine Creation" src="https://github.com/user-attachments/assets/a6b9fa41-798e-4e12-9bfa-8c7fd74ab141"/>)
+![VM Creation Part 2](<img width="912" height="901" alt="4 Honeypot-RDP Live" src="https://github.com/user-attachments/assets/c0aa45ec-6a38-4341-be3f-720e7424e994"/>)
 
 ### 2. Create a Log Analytics Workspace
 
 Region **UK South**, Pay-as-you-go.
 
-![Create LAW](<img width="977" height="954" alt="5 Log Analytics Workspace Creation" src="https://github.com/user-attachments/assets/d8128cbd-d2bd-4f73-a2ce-005a00f0f120" />
-)
+![Create LAW](<img width="977" height="954" alt="5 Log Analytics Workspace Creation" src="https://github.com/user-attachments/assets/d8128cbd-d2bd-4f73-a2ce-005a00f0f120" />)
 
 ### 3. Enable Microsoft Sentinel
 
@@ -72,8 +70,7 @@ Add the data connector and create a Data Collection Rule (DCR) pointing at the V
 
 VM → **Extensions + applications** should list **AzureMonitorWindowsAgent**.
 
-![AMA extension](<img width="1362" height="856" alt="19 AzureMonitorWindowsAgent attached to Honeypot-RDP" src="https://github.com/user-attachments/assets/3ab9b705-778e-44b2-9ce0-0420dd36e4e4" />
-)
+![AMA extension](<img width="1362" height="856" alt="19 AzureMonitorWindowsAgent attached to Honeypot-RDP" src="https://github.com/user-attachments/assets/3ab9b705-778e-44b2-9ce0-0420dd36e4e4" />)
 
 ### 6. Confirm Data Flow
 
@@ -86,28 +83,24 @@ Query `Heartbeat` and ensure the `SecurityEvent` table exists in Logs.
 ```powershell
 auditpol /set /subcategory:"Logon" /failure:enable /success:enable
 ```
-![VM Auditpol Enabled](<img width="1818" height="996" alt="25 (On VM) Using auditpol to enable alerts for logons and failures" src="https://github.com/user-attachments/assets/6569e690-29d4-4a80-9956-e3f9c2d55fc5" />
-)
+![VM Auditpol Enabled](<img width="1818" height="996" alt="25 (On VM) Using auditpol to enable alerts for logons and failures" src="https://github.com/user-attachments/assets/6569e690-29d4-4a80-9956-e3f9c2d55fc5" />)
 
 ### 8. Wait for Traffic & Validate with KQL
 
 Failed logons appear within minutes. Use the queries in [KQL Used](#kql-used) to explore.
 
-![Failed Attempts](<img width="1902" height="935" alt="28 Per-hour failed attempts" src="https://github.com/user-attachments/assets/707bc5bf-2663-4048-80e8-c24c8fabda5b" />
-)
+![Failed Attempts](<img width="1902" height="935" alt="28 Per-hour failed attempts" src="https://github.com/user-attachments/assets/707bc5bf-2663-4048-80e8-c24c8fabda5b" />)
 
 ### 9. Create the FailedRdpWithGeo() Function
 
 Save the function under Hunting category.
 
-![FailedRDPWithGeo Function Creation](<img width="1707" height="870" alt="34 FailedRDPWithGeo Function Creation" src="https://github.com/user-attachments/assets/5574e12e-4122-4b67-bfa6-67c9bc26cd68" />
-)
+![FailedRDPWithGeo Function Creation](<img width="1707" height="870" alt="34 FailedRDPWithGeo Function Creation" src="https://github.com/user-attachments/assets/5574e12e-4122-4b67-bfa6-67c9bc26cd68" />)
 
 ### 10. Build the Workbook (World Map)
 
 Create a Workbook, add a Logs (Analytics) visual, and use the function output.
-![Workbook World Map](<img width="1718" height="852" alt="35 FailedRDPWithGeo Worldmap attack locations" src="https://github.com/user-attachments/assets/95eff1e0-164a-443f-b7df-639c1f309b8c" />
-)
+![Workbook World Map](<img width="1718" height="852" alt="35 FailedRDPWithGeo Worldmap attack locations" src="https://github.com/user-attachments/assets/95eff1e0-164a-443f-b7df-639c1f309b8c" />)
 
 
 ## KQL Used
