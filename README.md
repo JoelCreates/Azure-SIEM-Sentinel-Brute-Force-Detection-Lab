@@ -191,7 +191,7 @@ let FailedRdpWithGeo = (timeframe:timespan = 7d)
 ```
 
 ## Workbook (World Map)
-I created a workbook and added a Logs (Analytics) part with:
+I created a workbook and used the earlier created function "FailedRDPWithGeo" to show attempts by country:
 ```kusto
 FailedRdpWithGeo()
 | summarize Attempts = count() by Country
