@@ -4,7 +4,6 @@ In September 2025 I deployed a deliberately exposed Windows Server 2019 VM in Az
 
 Over the first 48 hours I recorded ~62.7k failed and 79 successful logons, enriched attacker IPs with geolocation, and visualised attack volume by country.
 
----
 
 ## Contents
 
@@ -17,7 +16,7 @@ Over the first 48 hours I recorded ~62.7k failed and 79 successful logons, enric
 - [Costs & Clean-up](#costs--clean-up)
 - [What I Learned](#what-i-learned)
 
----
+
 
 ## Architecture
 - Azure VM: Windows Server 2019 Datacenter (B1s), public IP, RDP (3389) open.
@@ -25,7 +24,7 @@ Over the first 48 hours I recorded ~62.7k failed and 79 successful logons, enric
 - SIEM: Microsoft Sentinel attached to the LAW.
 - Detection & Visualisation: KQL queries, a function that enriches IPs with geo data, and a Workbook map.
 
----
+
 
 ## What I Built
 
@@ -37,7 +36,7 @@ Over the first 48 hours I recorded ~62.7k failed and 79 successful logons, enric
 - A KQL function to normalise and geo-enrich IPs using geo_info_from_ip_address.
 - A Workbook with a world map visual showing attack volume by country.
 - A Scheduled Analytics Rule that raises an incident for active brute forcing and optionally escalates if a success follows a burst of failures
----
+
 
 ## Step-by-Step
 
