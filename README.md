@@ -23,9 +23,6 @@ In September 2025 I deployed a deliberately exposed Windows Server 2019 VM in Az
 - SIEM: Microsoft Sentinel attached to the LAW.
 - Detection & Visualisation: KQL queries, a function that enriches IPs with geo data, and a Workbook map.
 
-
-![VM overview](<img width="1011" height="728" alt="image" src="https://github.com/user-attachments/assets/ce4348f7-cdcb-40df-a456-db23e160d8cc"/>)
-
 ---
 
 ## What I Built
