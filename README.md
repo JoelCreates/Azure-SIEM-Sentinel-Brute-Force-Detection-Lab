@@ -43,8 +43,8 @@ In September 2025 I deployed a deliberately exposed Windows Server 2019 VM in Az
 
 Windows Server 2019 (Gen 2), size **B1s**, new VNet/Subnet, RDP open.
 
-![Create VM](<img width="917" height="657" alt="1 Virtual Machine Creation" src="https://github.com/user-attachments/assets/a6b9fa41-798e-4e12-9bfa-8c7fd74ab141"/>)
-![VM Creation Part 2](<img width="912" height="901" alt="4 Honeypot-RDP Live" src="https://github.com/user-attachments/assets/c0aa45ec-6a38-4341-be3f-720e7424e994"/>)
+![Create VM](https://github.com/user-attachments/assets/a6b9fa41-798e-4e12-9bfa-8c7fd74ab141)
+![VM Creation Part 2](https://github.com/user-attachments/assets/c0aa45ec-6a38-4341-be3f-720e7424e994)
 
 ### 2. Create a Log Analytics Workspace
 
