@@ -67,8 +67,8 @@ Following the prior step, the next was the addition of Sentinel to the newly cre
 
 From Sentinel → Content hub/Data connectors I enabled Windows Security Events via AMA and created a Data Collection Rule (DCR-Honeypot-SecurityEvents) scoped to honeypot-rdp, sending security events to Sentinel-Lab-Workspace. The connector reported Connected once the rule applied.
 
-![Data connector](images/05-connector.png)  
-![DCR created](images/06-dcr-created.png)
+![Data connector](https://github.com/user-attachments/assets/31c5721c-b108-41d2-934e-4cd4fdf11958))
+![DCR created](https://github.com/user-attachments/assets/8095a7c0-35df-417a-bc1c-3539b4d02da8)
 
 ### 5. Verify AMA Extension
 
